@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contratos SRRF10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a lookup tool for a contracts team, shown to management as a demo
+   IDEA an engineering datasheet / case file: one strip on top, a dense register on the left, the open file on the right
+   PICTURE the open contract file, headed by a drawn vigência timeline (terms, aditivos, today, 60-month mark)
+   COLOUR cobalt title strip, white sheets, pale cobalt zones, red/amber only for deadlines; night #0a0d18
+   TYPE Space Grotesk 600 for titles and figures + Inter for text
+   LAYOUT laptop: strip, figure row that filters, register 38% | file 62% sticky; phone: strip, figures, register, file below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0d1020,#e7eaf6);--mute:light-dark(#5a6073,#9aa1b8);--zone:light-dark(#eef2ff,#131a33);--line:light-dark(#dfe4f3,#232b4a);--blue:#1240e0;--blue2:light-dark(#1240e0,#7d9bff);--red:light-dark(#c4161c,#ff6b6b);--redz:light-dark(#fde4e4,#3a1418);--amb:light-dark(#8a5a00,#f5c060);--ambz:light-dark(#fff3d1,#33290f);--ok:light-dark(#2d5f3a,#8fd3a0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig b,.big{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+.strip{background:var(--blue);color:#fff;padding:22px max(4vw,16px) 20px}
+.strip h1{margin:0;font-size:clamp(26px,3.4vw,38px);line-height:1.05;font-weight:600}
+.strip p{margin:6px 0 0;opacity:.85;max-width:70ch}
+.wrap{padding:0 max(4vw,16px)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0}
+.fig{all:unset;cursor:pointer;background:var(--bg);padding:12px 14px;display:block;min-height:44px}
+.fig b{display:block;font-size:clamp(24px,2.6vw,32px);line-height:1.1;font-weight:600}
+.fig span{color:var(--mute);font-size:13px}
+.fig:hover{background:var(--zone)}
+.fig:focus-visible{outline:3px solid var(--blue2);outline-offset:-3px}
+.fig[aria-pressed=true]{background:var(--zone);box-shadow:inset 0 -3px 0 var(--blue2)}
+.fig.r b{color:var(--red)}.fig.a b{color:var(--amb)}
+.main{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:24px;align-items:start;padding-bottom:40px}
+.reg{border:1px solid var(--line)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:var(--zone);border-bottom:1px solid var(--line)}
+.tools input,.tools select{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;min-height:44px}
+.tools input{flex:1 1 200px}
+.tools input:focus-visible,.tools select:focus-visible{outline:3px solid var(--blue2);outline-offset:1px}
+.count{width:100%;font-size:13px;color:var(--mute)}
+.list{max-height:calc(100svh - 120px);overflow:auto}
+.it{all:unset;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;box-sizing:border-box}
+.it:hover{background:var(--zone)}
+.it:focus-visible{outline:3px solid var(--blue2);outline-offset:-3px}
+.it[aria-current=true]{background:var(--zone);box-shadow:inset 4px 0 0 var(--blue2)}
+.it .t{font-weight:600}
+.it .o{grid-column:1/-1;color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{font-size:13px;font-weight:600;white-space:nowrap;padding:1px 8px;border-radius:3px;align-self:start;background:var(--zone)}
+.tag.r{background:var(--redz);color:var(--red)}.tag.a{background:var(--ambz);color:var(--amb)}.tag.v{color:var(--mute)}
+.empty{padding:24px 12px;color:var(--mute)}
+.file{position:sticky;top:12px;border:1px solid var(--line);max-height:calc(100svh - 24px);overflow:auto}
+.fh{padding:18px 20px 14px;border-bottom:1px solid var(--line)}
+.fh h2{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.1;font-weight:600}
+.fh .sub{color:var(--mute);margin-top:6px;font-size:14px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.kp div{background:var(--bg);padding:10px 14px}
+.kp span{display:block;color:var(--mute);font-size:13px}
+.kp b{font-family:"Space Grotesk",sans-serif;font-size:20px;font-weight:600;white-space:nowrap}
+.sec{padding:14px 20px;border-bottom:1px solid var(--line)}
+.sec h3{margin:0 0 8px;font-size:16px;font-weight:600}
+.al{padding:8px 12px;margin:6px 0;border-left:4px solid var(--amb);background:var(--ambz)}
+.al.r{border-color:var(--red);background:var(--redz)}
+.al.c{border-color:var(--line);background:var(--zone)}
+.ok{color:var(--ok)}
+.tl{position:relative;height:86px;margin:4px 0 0}
+.tl .seg{position:absolute;top:30px;height:22px;background:var(--blue);border-right:2px solid var(--bg)}
+.tl .seg.ad{background:color-mix(in srgb,var(--blue) 55%,var(--bg))}
+.tl .mk{position:absolute;top:18px;height:46px;border-left:2px solid var(--red)}
+.tl .mk.l{border-left:2px dashed var(--amb)}
+.tl .lb{position:absolute;font-size:13px;white-space:nowrap;transform:translateX(-50%)}
+.tl .lb.top{top:0}.tl .lb.bot{top:62px;color:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin-top:4px}
+.key i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:5px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td small{color:var(--mute)}
+tr.pend td{background:var(--ambz)}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:0}
+dt{color:var(--mute)}dd{margin:0}
+.none{color:var(--mute);font-style:italic;margin:0}
+a{color:var(--blue2)}
+.foot{color:var(--mute);font-size:13px;padding:16px 0 32px;max-width:80ch}
+.load{padding:40px 0;color:var(--mute)}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.file{position:static;max-height:none}.list{max-height:60svh}}
+@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}.sec,.fh{padding-left:14px;padding-right:14px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.stack td.n{white-space:normal}}
+@media(prefers-reduced-motion:no-preference){.file{transition:opacity .15s}.file.fade{opacity:.4}}
+</style>
+</head>
+<body>
+<header class="strip">
+  <h1>Contratos da SRRF10: prazos e ficha de cada contrato</h1>
+  <p>Dados públicos da API do Contratos.gov.br, UASG 170177, atualizados automaticamente todo dia. <span id="upd"></span> Escolha um contrato na lista para abrir a ficha completa.</p>
+</header>
+<div class="wrap">
+  <div class="figs" id="figs"></div>
+  <div class="main">
+    <section class="reg" aria-label="Lista de contratos">
+      <div class="tools">
+        <input id="q" type="search" placeholder="Buscar número, fornecedor, objeto, processo" aria-label="Buscar">
+        <select id="tipo" aria-label="Tipo">
+          <option value="Contrato">Contratos</option>
+          <option value="Empenho">Empenhos</option>
+          <option value="">Todos os tipos</option>
+        </select>
+        <div class="count" id="count"></div>
+      </div>
+      <div class="list" id="list"><div class="load" id="load">Carregando dados…</div></div>
+    </section>
+    <article class="file" id="file" aria-live="polite"></article>
+  </div>
+  <p class="foot">Fonte: API pública do Contratos.gov.br (contratos.comprasnet.gov.br/api), atualizada diariamente. Os prazos são contados a partir da data da última atualização. Alertas como "sem fiscal" ou "sem garantia" refletem apenas o que está cadastrado no sistema. Antes de agir, confira no processo.</p>
+</div>
+<script>
+{
+let HOJE = new Date().toLocaleDateString('sv');
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = v => (v ?? 0).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+const br = d => d ? `${d.slice(8,10)}/${d.slice(5,7)}/${d.slice(0,4)}` : '–';
+const ms = d => { const [y,m,dd] = d.slice(0,10).split('-').map(Number); return Date.UTC(y, m-1, dd); };
+const dias = (a, b) => Math.round((ms(b) - ms(a)) / 864e5);
+const pct = v => (v*100).toLocaleString('pt-BR', {maximumFractionDigits:1}) + '%';
+let D = [], sel = null, filtro = 'prazo';
+
+function prep(c) {
+  c.d = c.fim ? dias(HOJE, c.fim) : null;
+  c.meses = c.ini ? Math.floor(dias(c.ini, HOJE) / 30.4375) : null;
+  const orig = c.h.find(h => h.t === 'Contrato');
+  c.var = orig && orig.vp > 0 && c.vp > 0 ? c.vp / orig.vp - 1 : null;
+  c.fiscal = c.r.some(r => r.s === 'Ativo' && /fiscal/i.test(r.fn));
+  c.vig = c.d !== null && c.d >= 0;
+  c.txt = [c.n, c.f, c.doc, c.obj, c.proc].join(' ').toLowerCase();
+  c.ord = c.d === null ? 1e6 : c.d < 0 ? 1e5 - c.d : c.d;
+}
+
+const FILTROS = [
+  {k:'prazo', l:'vencem em até 120 dias', cls:'a', f:c => c.vig && c.d <= 120},
+  {k:'30', l:'vencem em até 30 dias', cls:'r', f:c => c.vig && c.d <= 30},
+  {k:'vig', l:'vigentes', f:c => c.vig},
+  {k:'venc', l:'vigência encerrada, ainda "Ativo"', cls:'a', f:c => c.d !== null && c.d < 0},
+  {k:'fisc', l:'vigentes sem fiscal cadastrado', cls:'a', f:c => c.vig && !c.fiscal},
+  {k:'fat', l:'com faturas pendentes ou com erro', cls:'a', f:c => c.fa.pend.length > 0},
+  {k:'all', l:'todos', f:() => true}
+];
+
+function base() { const t = $('tipo').value; return D.filter(c => !t || c.t === t); }
+
+function figs() {
+  const b = base();
+  $('figs').innerHTML = FILTROS.map(f => `<button class="fig ${f.cls||''}" data-k="${f.k}" aria-pressed="${f.k===filtro}"><b>${b.filter(f.f).length}</b><span>${esc(f.l)}</span></button>`).join('');
+}
+
+function tag(c) {
+  if (c.d === null) return '<span class="tag v">sem data</span>';
+  if (c.d < 0) return `<span class="tag v">encerrou ${br(c.fim)}</span>`;
+  const cls = c.d <= 30 ? 'r' : c.d <= 120 ? 'a' : '';
+  return `<span class="tag ${cls}">${c.d === 0 ? 'vence hoje' : c.d + ' dias'}</span>`;
+}
+
+function lista() {
+  const q = $('q').value.trim().toLowerCase();
+  const f = FILTROS.find(x => x.k === filtro);
+  const r = base().filter(f.f).filter(c => !q || c.txt.includes(q)).sort((a, b) => a.ord - b.ord);
+  $('count').textContent = `${r.length} ${r.length === 1 ? 'resultado' : 'resultados'}: ${f.l}${q ? `, busca "${q}"` : ''}`;
+  $('list').innerHTML = r.length ? r.map(c => `<button class="it" data-id="${c.id}" aria-current="${sel && sel.id === c.id}"><span class="t">${esc(c.n)} · ${esc(c.f)}</span>${tag(c)}<span class="o">${esc(c.obj)}</span></button>`).join('')
+    : '<div class="empty">Nenhum contrato com esses filtros. Tente "todos" ou outra busca.</div>';
+}
+
+function alertas(c) {
+  const a = [];
+  if (c.d === null) a.push(['a', 'Sem data de fim de vigência cadastrada.']);
+  else if (c.d < 0) a.push(['a', `A vigência terminou em ${br(c.fim)} (há ${-c.d} dias), mas o contrato segue "Ativo" no sistema. Pode faltar lançar um aditivo ou encerrar o contrato.`]);
+  else if (c.d <= 30) a.push(['r', `Vence em ${c.d} dias (${br(c.fim)}).`]);
+  else if (c.d <= 120) a.push(['a', `Vence em ${c.d} dias (${br(c.fim)}). Hora de decidir entre prorrogar ou fazer nova contratação.`]);
+  if (c.t === 'Contrato' && c.meses >= 54) a.push(['a', `${c.meses} meses de vigência. Confira o limite de prorrogação da lei aplicável: 60 meses na Lei 8.666 (art. 57, II) ou 10 anos na Lei 14.133 (art. 107).`]);
+  if (c.var !== null && c.var >= 0.2) a.push(['a', `O valor mensal subiu ${pct(c.var)} desde a assinatura. Se for acréscimo de quantidade, o limite legal é 25%.`]);
+  if (c.t === 'Contrato' && c.vig && !c.fiscal) a.push(['a', 'Nenhum fiscal ativo cadastrado no sistema, só gestor(es).']);
+  if (c.fa.pend.length) a.push(['a', `${c.fa.pend.length} fatura(s) com situação pendente, em andamento ou com erro (destacadas abaixo).`]);
+  const gv = c.g.filter(g => g.fim && g.fim < (c.fim || HOJE));
+  if (gv.length) a.push(['a', 'Há garantia que vence antes do fim do contrato.']);
+  if (c.t === 'Contrato' && !c.g.length) a.push(['c', 'Nenhuma garantia contratual registrada no sistema (pode não ter sido exigida).']);
+  return a;
+}
+
+function linha(c) {
+  const segs = c.h.filter(h => h.i && h.f && (h.t === 'Contrato' || h.q.some(q => /VIG/.test(q))));
+  if (!c.ini || !c.fim || !segs.length) return '<p class="none">Sem datas suficientes para desenhar a linha do tempo.</p>';
+  const ini = segs.reduce((m, s) => s.i < m ? s.i : m, c.ini);
+  const y60 = new Date(ms(ini)); y60.setUTCMonth(y60.getUTCMonth() + 60);
+  const lim = y60.toISOString().slice(0,10);
+  const show60 = c.t === 'Contrato' && c.meses >= 36;
+  const fimMax = [c.fim, HOJE, show60 ? lim : null].filter(Boolean).sort().pop();
+  const tot = Math.max(1, dias(ini, fimMax));
+  const x = d => Math.max(0, Math.min(100, dias(ini, d) / tot * 100));
+  let h = segs.map((s, i) => `<div class="seg ${i ? 'ad' : ''}" style="left:${x(s.i)}%;width:${Math.max(.6, x(s.f) - x(s.i))}%" title="${esc(s.t + ' ' + (s.n||''))}: ${br(s.i)} a ${br(s.f)}"></div>`).join('');
+  const xh = x(HOJE);
+  h += `<div class="mk" style="left:${xh}%"></div><div class="lb top" style="left:${Math.min(92, Math.max(6, xh))}%;color:var(--red)">hoje</div>`;
+  if (show60) { const xl = x(lim); h += `<div class="mk l" style="left:${xl}%"></div>` + (Math.abs(xl - xh) > 14 ? `<div class="lb top" style="left:${Math.min(92, Math.max(8, xl))}%;color:var(--amb)">60 meses</div>` : ''); }
+  h += `<div class="lb bot" style="left:0;transform:none">${br(ini)}</div><div class="lb bot" style="right:0;left:auto;transform:none">${br(fimMax)}</div>`;
+  return `<div class="tl">${h}</div><div class="key"><span><i style="background:var(--blue)"></i>vigência original</span><span><i style="background:color-mix(in srgb,var(--blue) 55%,var(--bg))"></i>prorrogações</span><span><i style="border-left:2px solid var(--red)"></i>hoje</span>${show60 ? '<span><i style="border-left:2px dashed var(--amb)"></i>60 meses do início' + (Math.abs(x(lim) - xh) <= 14 ? ` (${br(lim)})` : '') + '</span>' : ''}</div>`;
+}
+
+function tabela(cols, rows, cls = '') {
+  return `<div class="scroll"><table class="stack"><thead><tr>${cols.map(c => `<th class="${c[1]||''}">${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr class="${r.cls||''}">${r.v.map((v, i) => `<td class="${cols[i][1]||''}" data-l="${cols[i][0]}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+function ficha(c) {
+  const al = alertas(c);
+  const s = (t, body) => `<section class="sec"><h3>${t}</h3>${body}</section>`;
+  const prazo = c.d === null ? '' : c.d < 0 ? `encerrou há ${-c.d} dias` : `faltam ${c.d} dias`;
+  $('file').innerHTML = `
+  <div class="fh"><h2>${esc(c.n)} · ${esc(c.f)}</h2><div class="sub">${esc(c.obj)}</div></div>
+  <div class="kp">
+    <div><span>Fim da vigência</span><b>${br(c.fim)}</b><span>${prazo}</span></div>
+    <div><span>Valor global</span><b>${brl(c.vg)}</b><span>${c.np ? c.np + ' parcelas de ' + brl(c.vp) : '&nbsp;'}</span></div>
+    <div><span>Tempo de contrato</span><b>${c.meses ?? '–'} meses</b><span>desde ${br(c.ini)}</span></div>
+    <div><span>Valor mensal vs. assinatura</span><b>${c.var === null ? '–' : (c.var >= 0 ? '+' : '') + pct(c.var)}</b><span>inclui acréscimos e reajustes</span></div>
+  </div>
+  ${s('Pontos de atenção', al.length ? al.map(a => `<div class="al ${a[0]}">${esc(a[1])}</div>`).join('') : '<p class="ok">Nenhum ponto de atenção identificado.</p>')}
+  ${s('Linha do tempo da vigência', linha(c))}
+  ${s('Dados gerais', `<dl><dt>Fornecedor</dt><dd>${esc(c.f)}, ${esc(c.doc)}</dd><dt>Processo</dt><dd>${esc(c.proc || '–')}</dd><dt>Modalidade</dt><dd>${esc(c.mod || '–')} ${esc(c.lic || '')}</dd><dt>Tipo e categoria</dt><dd>${esc(c.t)}${c.cat ? ', ' + esc(c.cat) : ''}</dd><dt>Prorrogável</dt><dd>${esc(c.p || 'não informado')}</dd><dt>Assinatura</dt><dd>${br(c.ass)}</dd><dt>No portal</dt><dd><a href="https://contratos.comprasnet.gov.br/transparencia/contratos/${c.id}" target="_blank" rel="noopener">abrir no Contratos.gov.br</a></dd></dl>`)}
+  ${s('Termos e aditivos', c.h.length ? tabela([['Data'],['Termo'],['O que mudou'],['Vigência'],['Valor mensal','n']], c.h.map(h => ({v:[br(h.d), esc(h.t + ' ' + (h.n || '')), esc(h.q.join(', ')) + (h.o ? `<br><small>${esc(h.o)}</small>` : ''), `${br(h.i)} a ${br(h.f)}`, brl(h.vp)]}))) : '<p class="none">Sem registros.</p>')}
+  ${s('Gestão e fiscalização', c.r.length ? (c.r.some(r => r.nm)
+      ? tabela([['Função'],['Nome'],['Portaria'],['Desde'],['Situação']], c.r.map(r => ({v:[esc(r.fn), esc(r.nm), esc(r.pt || '–'), br(r.i), esc(r.s)]})))
+      : tabela([['Função'],['Portaria'],['Desde'],['Situação']], c.r.map(r => ({v:[esc(r.fn), esc(r.pt || '–'), br(r.i), esc(r.s)]})))) : '<p class="none">Ninguém cadastrado no sistema.</p>')}
+  ${s('Garantia', c.g.length ? tabela([['Tipo'],['Valor','n'],['Vencimento']], c.g.map(g => ({v:[esc(g.t), brl(g.v), br(g.fim)]}))) : '<p class="none">Nenhuma garantia registrada.</p>')}
+  ${s('Itens contratados', c.it.length ? tabela([['Item'],['Qtd.','n'],['Unitário','n'],['Total','n']], c.it.map(i => ({v:[esc(i.d), esc(i.q), brl(i.vu), brl(i.vt)]}))) : '<p class="none">Sem itens cadastrados.</p>')}
+  ${s('Empenhos', c.e.length ? tabela([['Empenho'],['Emissão'],['Empenhado','n'],['Pago','n'],['A liquidar','n']], c.e.map(e => ({v:[esc(e.n), br(e.d), brl(e.emp), brl(e.pago), brl(e.aliq)]}))) + '<p class="none" style="margin-top:6px">Valores conforme o sistema. Confira no SIAFI em caso de dúvida.</p>' : '<p class="none">Nenhum empenho vinculado.</p>')}
+  ${s('Faturas', c.fa.qt ? `<p style="margin:0 0 8px">${c.fa.qt} faturas registradas, somando <b>${brl(c.fa.tot)}</b>.${c.fa.pend.length ? ' Pendências em destaque.' : ''}</p>` +
+     tabela([['Ref.'],['Nota'],['Emissão'],['Ateste'],['Valor','n'],['Glosa','n'],['Situação']],
+       [...c.fa.pend.map(f => ({cls:'pend', v:[esc(f.ref), esc(f.nr), br(f.em), '–', brl(f.v), '–', esc(f.s)]})),
+        ...c.fa.l.filter(f => !c.fa.pend.some(p => p.nr === f.nr)).map(f => ({v:[esc(f.ref), esc(f.nr), br(f.em), br(f.at), brl(f.v), f.gl ? brl(f.gl) : '–', esc(f.s)]}))])
+     + `<p class="none" style="margin-top:6px">Mostrando as pendências e as 12 faturas mais recentes.</p>` : '<p class="none">Nenhuma fatura registrada.</p>')}`;
+}
+
+function abrir(id, rolar) {
+  const c = D.find(x => x.id === +id);
+  if (!c) return;
+  sel = c;
+  for (const b of document.querySelectorAll('.it')) b.setAttribute('aria-current', +b.dataset.id === c.id);
+  const f = $('file'); f.classList.add('fade'); ficha(c); f.scrollTop = 0;
+  requestAnimationFrame(() => f.classList.remove('fade'));
+  if (location.hash !== '#c-' + c.id) history.replaceState(null, '', '#c-' + c.id);
+  if (rolar && innerWidth <= 900) f.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+$('figs').addEventListener('click', e => { const b = e.target.closest('.fig'); if (!b) return; filtro = b.dataset.k; figs(); lista(); });
+$('list').addEventListener('click', e => { const b = e.target.closest('.it'); if (b) abrir(b.dataset.id, true); });
+$('q').addEventListener('input', lista);
+$('tipo').addEventListener('change', () => { figs(); lista(); });
+addEventListener('hashchange', () => { const m = location.hash.match(/^#c-(\d+)$/); if (m) abrir(m[1]); });
+
+async function carregar() {
+  try {
+    const r = await fetch('dados.json', {cache: 'no-cache'});
+    const rd = r.body.getReader(); const parts = []; let n = 0;
+    for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); n += value.length; $('load').textContent = `Carregando dados… ${(n / 1048576).toFixed(1)} MB`; }
+    const txt = new TextDecoder().decode(await new Blob(parts).arrayBuffer());
+    const J = JSON.parse(txt); D = J.contratos; HOJE = J.atualizado.slice(0, 10); D.forEach(prep);
+    $('upd').textContent = 'Última atualização: ' + br(HOJE) + ' às ' + J.atualizado.slice(11, 16) + '.';
+    figs(); lista();
+    const m = location.hash.match(/^#c-(\d+)$/);
+    const first = D.filter(c => c.t === 'Contrato' && c.vig).sort((a, b) => a.d - b.d)[0];
+    abrir(m && D.some(c => c.id === +m[1]) ? m[1] : first.id);
+  } catch (err) {
+    $('list').innerHTML = `<div class="empty">Não foi possível carregar os dados (${esc(err.message)}).</div>`;
+  }
+}
+carregar();
+}
+</script>
+</body>
+</html>
